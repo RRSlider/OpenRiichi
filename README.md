@@ -14,6 +14,12 @@ Add `--local-table` to open a local table directly. Set the environment variable
 
 ## Table finishes and offline setup
 
+| Jade | Indigo | Wine |
+| --- | --- | --- |
+| [![Jade felt](docs/jade.png)](docs/jade.png) | [![Indigo felt](docs/indigo.png)](docs/indigo.png) | [![Wine felt](docs/wine.png)](docs/wine.png) |
+
+Captured during local games on Linux. Select a screenshot to see the table at full size.
+
 New local tables fill the three guest seats with SimpleBot opponents. Use the seat menus to change them before pressing Start. Replay and online seats keep their original behavior.
 
 Choose Settings → Appearance → Next felt to cycle between Jade, Indigo, Wine and Classic. Browse still accepts a custom PNG. The woven textures and gold borders are generated offline with `node tools/felt.mjs` (Node 22.15+). The game loads one surface at a time.
