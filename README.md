@@ -1,15 +1,37 @@
 # OpenRiichi
 
-AI-assisted desktop fork of [FluffyStuff/OpenRiichi](https://github.com/FluffyStuff/OpenRiichi). Includes revised menus, player setup and a local table shortcut. Use `--local-table` to open a table on startup and `OPENRIICHI_PLAYER` to supply a preferred name. The linked [Engine fork](https://github.com/RRSlider/Engine) provides the matching controls.
+[Download Linux or Windows builds](https://github.com/RRSlider/OpenRiichi/releases/latest)
 
-For the interface typeface, install Noto Serif CJK Bold and make `NotoSerifCJK-Bold.ttc` available in the installed `Data/Fonts` directory. Upstream builds and screenshots below describe the original client.
+AI-assisted desktop fork of [FluffyStuff/OpenRiichi](https://github.com/FluffyStuff/OpenRiichi), an open-source Japanese riichi mahjong client. This build includes updated menus, player setup, a local table shortcut and [matching Engine controls](https://github.com/RRSlider/Engine/tree/c597de7a727972ffea6c4622f7585f6570c20520).
+
+## Play
+Extract the whole download for your platform. Keep the Data folder next to the executable.
+
+- **Windows x64** — Open OpenRiichi.exe from the extracted folder.
+- **Linux x86-64** — In the extracted folder, run `./OpenRiichi`. Requires GTK 3, libgee, SDL2, SDL2_image, SDL2_mixer, Pango and OpenGL. Built on Ubuntu 24.04. The archive includes its GLEW 2.2 runtime in the lib folder.
+
+Add `--local-table` to open a local table directly. Set the environment variable `OPENRIICHI_PLAYER` to prefill a player name. For rebuilding, use the attached source bundle with Engine included or clone recursively. GitHub’s automatic source ZIP omits the submodule contents.
+
+## Changes from [FluffyStuff’s client](https://github.com/FluffyStuff/OpenRiichi/tree/0cd99b9db48b42b2661c0c53a4fd841dd5e4feed)
+
+![Desktop release main menu with English and Japanese labels](docs/riichi.png)
+
+The desktop edition groups the main choices in a vertical menu with English and Japanese labels. The player setup uses the forked Engine’s captioned text fields and revised selection controls. Local play, bots, multiplayer and replay support originate upstream.
+
+To skip the menus on Linux, run `OPENRIICHI_PLAYER=Alex ./OpenRiichi --local-table`. On Windows, run `.\OpenRiichi.exe --local-table` in PowerShell from the game folder. Multiplayer requires a reachable host.
+
+For the intended serif typeface, place `NotoSerifCJK-Bold.ttc` in `Data/Fonts`. Font availability can change how labels appear.
+
+## Upstream gameplay and build notes
+
+The following table screenshots are from FluffyStuff’s project. Use the download link above for this desktop edition.
 
 OpenRiichi is an open source [Japanese Mahjong](https://en.wikipedia.org/wiki/Japanese_Mahjong)
 client written in the [Vala](https://wiki.gnome.org/Projects/Vala) programming language.
 The client is cross platform, with official builds for Windows, Linux, and MacOS. It supports singleplayer and multiplayer, with or without bots.
 It features all the standard riichi rules, as well as some optional ones. It also supports game logging, so games can be viewed again.
 
-Prebuilt binaries for windows can be found in the [release](https://github.com/FluffyStuff/OpenRiichi/releases) section.
+Original upstream binaries for Windows can be found in the [release](https://github.com/FluffyStuff/OpenRiichi/releases) section.
 
 <div style="text-align:center">
 <img src ="https://raw.githubusercontent.com/FluffyStuff/riichi-data/master/screenshots/screenshot1.png" />
