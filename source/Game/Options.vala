@@ -18,7 +18,7 @@ public class Options
         tile_fore_color = Color.white();
         tile_back_color = Color(0, 0.5f, 1, 1);
         tile_textures = TileTextureEnum.REGULAR;
-        table_texture_path = "";
+        table_texture_path = "Data/Textures/felt_jade.png";
         window_width = 1600;
         window_height = 900;
         window_x = -1;

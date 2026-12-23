@@ -295,6 +295,7 @@ private class AppearanceOptionsMenuView : SubOptionsMenuView
     private ScrollBarControl back_green = new ScrollBarControl(false);
     private ScrollBarControl back_blue = new ScrollBarControl(false);
 
+    private LabelControl table_label;
     private ImageControl table_texture_image;
     private string table_texture_path = "";
     private string table_extension;
@@ -382,7 +383,7 @@ private class AppearanceOptionsMenuView : SubOptionsMenuView
         
         /////////////////
 
-        LabelControl table_label = new LabelControl();
+        table_label = new LabelControl();
         add_child(table_label);
         table_label.text = "Table surface";
         table_label.font_size = 30;
@@ -399,7 +400,7 @@ private class AppearanceOptionsMenuView : SubOptionsMenuView
         table_texture_image.size = Size2(130, 130);
         update_table_texture();
 
-        MenuTextButton default_button = new MenuTextButton("MenuButtonSmall", "Default");
+        MenuTextButton default_button = new MenuTextButton("MenuButtonSmall", "Next felt");
         add_child(default_button);
         default_button.inner_anchor = Vec2(1, 1);
         default_button.outer_anchor = Vec2(0.5f, 1);
@@ -454,7 +455,13 @@ private class AppearanceOptionsMenuView : SubOptionsMenuView
 
     private void default_button_clicked()
     {
-        table_texture_path = "";
+        switch (table_texture_path)
+        {
+        case "Data/Textures/felt_jade.png": table_texture_path = "Data/Textures/felt_indigo.png"; break;
+        case "Data/Textures/felt_indigo.png": table_texture_path = "Data/Textures/felt_wine.png"; break;
+        case "Data/Textures/felt_wine.png": table_texture_path = "classic"; break;
+        default: table_texture_path = "Data/Textures/felt_jade.png"; break;
+        }
         update_table_texture();
     }
 
@@ -484,6 +491,14 @@ private class AppearanceOptionsMenuView : SubOptionsMenuView
 
     private void update_table_texture()
     {
+        switch (table_texture_path)
+        {
+        case "Data/Textures/felt_jade.png": table_label.text = "Table · Jade"; break;
+        case "Data/Textures/felt_indigo.png": table_label.text = "Table · Indigo"; break;
+        case "Data/Textures/felt_wine.png": table_label.text = "Table · Wine"; break;
+        case "classic": table_label.text = "Table · Classic"; break;
+        default: table_label.text = "Table · Custom"; break;
+        }
         table_texture_image.set_texture(store.load_texture_path(table_texture_path) ?? store.load_texture("field_" + table_extension));
     }
 }

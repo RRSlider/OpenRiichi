@@ -109,6 +109,11 @@ class ServerMenuView : MenuSubView
             send_settings(settings);
         if (log != null)
             send_log(log);
+        else if (host && !listen && can_control)
+        {
+            for (int slot = 1; slot < players.length; slot++)
+                add_bot("SimpleBot", slot);
+        }
     }
 
     private void kick_slot(int slot)

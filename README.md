@@ -12,6 +12,12 @@ Extract the whole download for your platform. Keep the Data folder next to the e
 
 Add `--local-table` to open a local table directly. Set the environment variable `OPENRIICHI_PLAYER` to prefill a player name. For rebuilding, use the attached source bundle with Engine included or clone recursively. GitHub’s automatic source ZIP omits the submodule contents.
 
+## Table finishes and offline setup
+
+New local tables fill the three guest seats with SimpleBot opponents. Use the seat menus to change them before pressing Start. Replay and online seats keep their original behavior.
+
+Choose Settings → Appearance → Next felt to cycle between Jade, Indigo, Wine and Classic. Browse still accepts a custom PNG. The woven textures and gold borders are generated offline with `node tools/felt.mjs` (Node 22.15+). The game loads one surface at a time.
+
 ## Changes from [FluffyStuff’s client](https://github.com/FluffyStuff/OpenRiichi/tree/0cd99b9db48b42b2661c0c53a4fd841dd5e4feed)
 
 ![Desktop release main menu with English and Japanese labels](docs/riichi.png)
