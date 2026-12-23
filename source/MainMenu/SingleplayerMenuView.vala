@@ -14,7 +14,7 @@ class SingleplayerMenuView : MenuSubView
 
     private void create_game_clicked()
     {
-        CreateServerView view = new CreateServerView();
+        CreateServerView view = new CreateServerView(true);
         view.finish.connect(create_game);
         load_sub_view(view);
     }
@@ -30,11 +30,11 @@ class SingleplayerMenuView : MenuSubView
     {
         ArrayList<MenuTextButton> buttons = new ArrayList<MenuTextButton>();
 
-        MenuTextButton create_button = new MenuTextButton("MenuButtonBig", "Create Game");
+        MenuTextButton create_button = new MenuTextButton("MenuButtonBig", "New game");
         create_button.clicked.connect(create_game_clicked);
         buttons.add(create_button);
 
-        MenuTextButton log_button = new MenuTextButton("MenuButtonBig", "Load Log");
+        MenuTextButton log_button = new MenuTextButton("MenuButtonBig", "View replay");
         log_button.clicked.connect(load_log_clicked);
         buttons.add(log_button);
 
@@ -73,5 +73,5 @@ class SingleplayerMenuView : MenuSubView
         menu_game_start(info, settings, connection, player_index);
     }
 
-    protected override string get_name() { return "Singleplayer"; }
+    protected override string get_name() { return "Single player"; }
 }

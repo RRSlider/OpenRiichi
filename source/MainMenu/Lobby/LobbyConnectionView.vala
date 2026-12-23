@@ -141,6 +141,7 @@ class LobbySelectionView : MenuSubView
     {
         name_text = new TextInputControl("Player name", Environment.MAX_NAME_LENGTH);
         add_child(name_text);
+        name_text.fill(Environment.preferred_name());
         name_text.text_changed.connect(button_enable_check);
         name_text.outer_anchor = Vec2(0, 0);
         name_text.inner_anchor = Vec2(0, 0);

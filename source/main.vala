@@ -8,6 +8,7 @@ private static bool debug =
 #endif
 ;
 
+public static bool open_table_on_start = false;
 private static bool multithread_rendering = false;
 
 private static string? arg_search_dir = null;
@@ -23,6 +24,8 @@ private static void parse_args(string[] args)
 
         if (arg == "d" || arg == "-debug")
             debug = true;
+        else if (arg == "-local-table")
+            open_table_on_start = true;
         else if (arg == "-no-debug")
             debug = false;
         else if (arg == "-multithread-rendering")

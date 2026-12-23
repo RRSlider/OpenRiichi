@@ -86,13 +86,13 @@ class ServerMenuView : MenuSubView
 
     protected override void load_finished()
     {
-        int padding = 60;
+        int padding = 70;
 
         for (int i = players.length - 1; i >= 0; i--)
         {
             ServerPlayerFieldView player = new ServerPlayerFieldView(can_control, i);
             add_child(player);
-            player.size = Size2(300, 40);
+            player.size = Size2(430, 48);
             player.position = Vec2(0, -(i - 1.5f) * padding);
             player.kick.connect(kick_slot);
             player.add_bot.connect(add_bot);
@@ -136,8 +136,15 @@ class ServerMenuView : MenuSubView
         load_sub_view(settings_view);
     }
 
+    ~ServerMenuView()
+    {
+        if (host && server != null && connection is GameLocalConnection) connection.close();
+    }
+
     private void back_clicked()
     {
+        // Release the local link while the server still owns its endpoint.
+        if (host && connection is GameLocalConnection) connection.close();
         if (host && server != null)
             server.kill();
         do_back();
@@ -240,5 +247,5 @@ class ServerMenuView : MenuSubView
         start_button.enabled = true;
     }
 
-    protected override string get_name() { return "Server"; }
+    protected override string get_name() { return log != null ? "Replay" : (host && !listen ? "Table setup" : "Server"); }
 }

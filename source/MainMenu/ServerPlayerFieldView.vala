@@ -26,18 +26,18 @@ public class ServerPlayerFieldView : Control
     {
         border = new RectangleControl();
         add_child(border);
-        border.color = Color(0.3f, 0.01f, 0.01f, 1);
+        border.color = Color(0.12f, 0.23f, 0.19f, 1);
 
         background = new RectangleControl();
         add_child(background);
         background.resize_style = ResizeStyle.RELATIVE;
-        background.color = Color(0.6f, 0.02f, 0.02f, 1);
+        background.color = Color(0.005f, 0.026f, 0.026f, 1);
 
         name_label = new LabelControl();
         add_child(name_label);
         name_label.inner_anchor = Vec2(0, 0.5f);
         name_label.outer_anchor = Vec2(0, 0.5f);
-        name_label.text = "Open";
+        name_label.text = "Open seat";
         name_label.position = Vec2(10, 0);
 
         if (editable)
@@ -136,7 +136,7 @@ public class ServerPlayerFieldView : Control
 
     public void unassign()
     {
-        name_label.text = "Open";
+        name_label.text = "Open seat";
         assigned = false;
     }
 
@@ -162,14 +162,14 @@ public class ServerPlayerFieldView : Control
             hover_sound = store.audio_player.load_sound("mouse_over");
 
             add_child(background);
-            background.color = Color(0.6f, 0.02f, 0.02f, 1);
+            background.color = Color(0.005f, 0.026f, 0.026f, 1);
             background.resize_style = ResizeStyle.RELATIVE;
 
             label = new LabelControl();
             add_child(label);
             label.inner_anchor = Vec2(0, 0.5f);
             label.outer_anchor = Vec2(0, 0.5f);
-            label.text = text;
+            label.text = text == "SimpleBot" ? "Simple bot" : (text == "NullBot" ? "Null bot" : text);
             label.position = Vec2(10, 0);
         }
 
@@ -178,12 +178,12 @@ public class ServerPlayerFieldView : Control
             if (hovering)
             {
                 if (mouse_pressed)
-                    background.color = Color(0.75f, 0.025f, 0.025f, 1);
+                    background.color = Color(0.01f, 0.09f, 0.07f, 1);
                 else
-                    background.color = Color(0.9f, 0.03f, 0.03f, 1);
+                    background.color = Color(0.02f, 0.16f, 0.12f, 1);
             }
             else
-                background.color = Color(0.6f, 0.02f, 0.02f, 1);
+                background.color = Color(0.005f, 0.026f, 0.026f, 1);
         }
 
         protected override void on_mouse_over()

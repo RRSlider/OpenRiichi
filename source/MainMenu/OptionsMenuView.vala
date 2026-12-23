@@ -47,7 +47,7 @@ private class OptionsMenuView : MenuSubView
 
         GraphicOptionsMenuView graphics = new GraphicOptionsMenuView
         (
-            "Graphic options",
+            "Graphics",
             options,
             quality_choices,
             on_off_choices,
@@ -58,7 +58,7 @@ private class OptionsMenuView : MenuSubView
         menus.add(graphics);
         AudioOptionsMenuView audio = new AudioOptionsMenuView
         (
-            "Audio options",
+            "Audio",
             options,
             on_off_choices,
             apply_text,
@@ -68,7 +68,7 @@ private class OptionsMenuView : MenuSubView
         menus.add(audio);
         AppearanceOptionsMenuView appearance = new AppearanceOptionsMenuView
         (
-            "Appearance options",
+            "Appearance",
             options,
             apply_text,
             back_text,
@@ -93,7 +93,7 @@ private class OptionsMenuView : MenuSubView
     }
 
     public Options options { get; private set; }
-    public override string get_name() { return "Options"; }
+    public override string get_name() { return "Settings"; }
 }
 
 private class MenuOptionsButton : MenuTextButton
@@ -202,7 +202,7 @@ private class GraphicOptionsMenuView : SubOptionsMenuView
         opts.add(model_option = new OptionItemControl(true, "Model quality", quality_choices, (int)options.model_quality));
         opts.add(fullscreen_option = new OptionItemControl(true, "Fullscreen", on_off_choices, options.screen_type == ScreenTypeEnum.FULLSCREEN ? 1 : 0));
         opts.add(aniso_option = new OptionItemControl(true, "Anisotropic filtering", on_off_choices, (int)options.anisotropic_filtering));
-        opts.add(aliasing_option = new OptionItemControl(true, "Anti aliasing", on_off_choices, (int)options.anti_aliasing));
+        opts.add(aliasing_option = new OptionItemControl(true, "Anti-aliasing", on_off_choices, (int)options.anti_aliasing));
         opts.add(v_sync_option = new OptionItemControl(true, "V-sync", on_off_choices, (int)options.v_sync));
     }
 
@@ -326,7 +326,7 @@ private class AppearanceOptionsMenuView : SubOptionsMenuView
 
         LabelControl fore_label = new LabelControl();
         add_child(fore_label);
-        fore_label.text = "Tile fore color";
+        fore_label.text = "Tile face color";
         fore_label.font_size = 30;
         fore_label.outer_anchor = Vec2(0.5f, 1);
         fore_label.inner_anchor = Vec2(0.5f, 0);
@@ -342,7 +342,7 @@ private class AppearanceOptionsMenuView : SubOptionsMenuView
 
         LabelControl texture_label = new LabelControl();
         add_child(texture_label);
-        texture_label.text = "Tile texture type";
+        texture_label.text = "Tile style";
         texture_label.font_size = 30;
         texture_label.outer_anchor = Vec2(0.5f, 1);
         texture_label.inner_anchor = Vec2(0.5f, 0);
@@ -384,7 +384,7 @@ private class AppearanceOptionsMenuView : SubOptionsMenuView
 
         LabelControl table_label = new LabelControl();
         add_child(table_label);
-        table_label.text = "Table field texture";
+        table_label.text = "Table surface";
         table_label.font_size = 30;
         table_label.outer_anchor = Vec2(0.5f, 1);
         table_label.inner_anchor = Vec2(0.5f, 0);
@@ -406,7 +406,7 @@ private class AppearanceOptionsMenuView : SubOptionsMenuView
         default_button.position = Vec2(-padding / 2, -(top_offset + padding + height * 10f));
         default_button.clicked.connect(default_button_clicked);
 
-        MenuTextButton select_button = new MenuTextButton("MenuButtonSmall", "Select...");
+        MenuTextButton select_button = new MenuTextButton("MenuButtonSmall", "Browse…");
         add_child(select_button);
         select_button.inner_anchor = Vec2(1, 1);
         select_button.outer_anchor = Vec2(0.5f, 1);

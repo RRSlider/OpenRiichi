@@ -36,6 +36,7 @@ public class OptionItemControl : View2D
 
         name_label = new LabelControl();
         add_child(name_label);
+        name_label.font_size = 27;
         name_label.text = name;
         name_label.inner_anchor = Vec2(0, 0.5f);
         name_label.outer_anchor = Vec2(0, 0.5f);
@@ -52,6 +53,9 @@ public class OptionItemControl : View2D
 
         text_label = new LabelControl();
         add_child(text_label);
+        text_label.font_type = "Noto Sans CJK JP Bold";
+        text_label.font_size = 25;
+        text_label.color = Color(0.90f, 0.69f, 0.36f, 1);
         text_label.text = "";
         text_label.inner_anchor = Vec2(0.5f, 0.5f);
         text_label.outer_anchor = Vec2(1, 0.5f);

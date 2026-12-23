@@ -3,6 +3,7 @@ using Engine;
 class GameMenuButton : Control
 {
     private ImageControl? button = null;
+        private LabelControl? arrow;
     private string name;
 
     private Sound click_sound;
@@ -21,7 +22,17 @@ class GameMenuButton : Control
 
         resize_style = ResizeStyle.ABSOLUTE;
 
-        button = new ImageControl("Buttons/" + name);
+        if (name == "Next" || name == "Prev" || name == "UpButton" || name == "DownButton" || name == "Expand")
+            {
+                size = Size2(50, 50);
+                arrow = new LabelControl();
+                add_child(arrow);
+                arrow.font_type = "Noto Sans CJK JP Bold";
+                arrow.font_size = 28;
+                arrow.text = name == "Next" ? "〉" : name == "Prev" ? "〈" : name == "UpButton" ? "︿" : "﹀";
+                return;
+            }
+            button = new ImageControl("Buttons/" + name);
         add_child(button);
         button.resize_style = ResizeStyle.RELATIVE;
         size = button.end_size;
@@ -29,7 +40,13 @@ class GameMenuButton : Control
 
     public override void render(RenderState state, RenderScene2D scene)
     {
-        if (!enabled)
+        if (arrow != null)
+            {
+                arrow.color = hovering && enabled ? Color(1, 0.96f, 0.82f, 1) :
+                    Color(0.94f, 0.70f, 0.34f, enabled ? 1 : 0.22f);
+                return;
+            }
+            if (!enabled)
         {
             button.diffuse_color = Color.with_alpha(0.1f);
         }

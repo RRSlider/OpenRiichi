@@ -11,6 +11,12 @@ public class Environment
     public const int MIN_NAME_LENGTH =  2;
     public const int MAX_NAME_LENGTH = 12;
 
+    public static string preferred_name()
+    {
+        string? name = GLib.Environment.get_variable("OPENRIICHI_PLAYER");
+        return name != null && is_valid_name(name) ? name : "";
+    }
+
     public const uint16 GAME_PORT     = 1337;
     public const uint16 LOBBY_PORT    = 1337;
     public const string LOBBY_ADDRESS = "riichi.fluffy.is";

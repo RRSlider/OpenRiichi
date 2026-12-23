@@ -19,17 +19,18 @@ class JoinMenuView : MenuSubView
 
         info_label = new LabelControl();
         add_child(info_label);
-        info_label.font_size = 40;
+        info_label.font_size = 30;
         info_label.outer_anchor = Vec2(0.5f, 1);
         info_label.inner_anchor = Vec2(0.5f, 1);
         info_label.position = Vec2(0, -(top_offset + padding));
 
-        server_text = new TextInputControl("Hostname", 50);
+        server_text = new TextInputControl("Hostname or IP address", 50, "Server address");
         add_child(server_text);
         server_text.position = Vec2(0, padding);
 
-        name_text = new TextInputControl("Player name", Environment.MAX_NAME_LENGTH);
+        name_text = new TextInputControl("Enter your name", Environment.MAX_NAME_LENGTH, "Player name");
         add_child(name_text);
+        name_text.fill(Environment.preferred_name());
         name_text.position = Vec2(0, -padding);
 
         name_text.text_changed.connect(name_changed);

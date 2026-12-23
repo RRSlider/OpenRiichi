@@ -18,7 +18,7 @@ abstract class MenuSubView : View2D
     protected virtual ArrayList<MenuTextButton>? get_menu_buttons() { return null; }
 
     private LabelControl? name_label;
-    private SizingControl main_buttons_control = new SizingControl();
+    protected SizingControl main_buttons_control = new SizingControl();
     private SizingControl menu_buttons_control = new SizingControl();
     private ArrayList<MenuTextButton>? main_buttons;
     private ArrayList<MenuTextButton>? menu_buttons;
@@ -32,7 +32,9 @@ abstract class MenuSubView : View2D
             name_label = new LabelControl();
             add_child(name_label);
             name_label.text = name;
-            name_label.font_size = 40;
+            name_label.font_type = "Noto Serif CJK JP Bold";
+            name_label.font_size = 45;
+            name_label.color = Color(0.96f, 0.82f, 0.59f, 1);
             name_label.outer_anchor = Vec2(0.5f, 1);
             name_label.inner_anchor = Vec2(0.5f, 1);
         }

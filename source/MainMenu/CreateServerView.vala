@@ -3,14 +3,21 @@ using Gee;
 
 class CreateServerView : MenuSubView
 {
+    private bool local_game;
+    public CreateServerView(bool local_game = false)
+    {
+        this.local_game = local_game;
+    }
+
     private MenuTextButton? create_button;
     private TextInputControl name_text;
 
     protected override void load()
     {
-        name_text = new TextInputControl("Player name", Environment.MAX_NAME_LENGTH);
+        name_text = new TextInputControl("Enter your name", Environment.MAX_NAME_LENGTH, "Player name");
         name_text.text_changed.connect(name_changed);
         add_child(name_text);
+        name_text.fill(Environment.preferred_name());
     }
 
     protected override ArrayList<MenuTextButton>? get_menu_buttons()
@@ -45,5 +52,5 @@ class CreateServerView : MenuSubView
     }
 
     public string player_name { get { return name_text.text; } }
-    public override string get_name() { return "Create Server"; }
+    public override string get_name() { return local_game ? "New game" : "Create Server"; }
 }

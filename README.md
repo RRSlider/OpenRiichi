@@ -1,5 +1,9 @@
 # OpenRiichi
 
+AI-assisted desktop fork of [FluffyStuff/OpenRiichi](https://github.com/FluffyStuff/OpenRiichi). Includes revised menus, player setup and a local table shortcut. Use `--local-table` to open a table on startup and `OPENRIICHI_PLAYER` to supply a preferred name. The linked [Engine fork](https://github.com/RRSlider/Engine) provides the matching controls.
+
+For the interface typeface, install Noto Serif CJK Bold and make `NotoSerifCJK-Bold.ttc` available in the installed `Data/Fonts` directory. Upstream builds and screenshots below describe the original client.
+
 OpenRiichi is an open source [Japanese Mahjong](https://en.wikipedia.org/wiki/Japanese_Mahjong)
 client written in the [Vala](https://wiki.gnome.org/Projects/Vala) programming language.
 The client is cross platform, with official builds for Windows, Linux, and MacOS. It supports singleplayer and multiplayer, with or without bots.
@@ -85,7 +89,7 @@ libsdl2-dev
 
 ## Build
 
-Start by cloning the OpenRiichi repository with: ```git clone --recurse-submodules https://github.com/FluffyStuff/OpenRiichi.git```
+Start by cloning the OpenRiichi repository with: ```git clone --recurse-submodules https://github.com/RRSlider/OpenRiichi.git```
 
 Next, generate a build target with meson using `meson build -Dbuildtype=release` or `meson build -Dbuildtype=debug` depending on whether you want a release or debug build.
 
