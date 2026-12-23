@@ -17,7 +17,7 @@ class CreateServerView : MenuSubView
         name_text = new TextInputControl("Enter your name", Environment.MAX_NAME_LENGTH, "Player name");
         name_text.text_changed.connect(name_changed);
         add_child(name_text);
-        name_text.fill(Environment.preferred_name());
+        name_text.fill(local_game ? Environment.local_name() : Environment.preferred_name());
     }
 
     protected override ArrayList<MenuTextButton>? get_menu_buttons()

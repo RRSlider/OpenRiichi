@@ -17,6 +17,31 @@ public class Environment
         return name != null && is_valid_name(name) ? name : "";
     }
 
+    public static string local_name()
+    {
+        string name = preferred_name();
+        if (name != "") return sanitize_name(name);
+        try
+        {
+            string saved;
+            FileUtils.get_contents(get_user_dir() + "local-player.txt", out saved);
+            if (is_valid_name(saved)) return sanitize_name(saved);
+        }
+        catch (FileError e) { /* A first run has no saved name. */ }
+        return "Player";
+    }
+
+    public static void remember_local_name(string name)
+    {
+        if (!is_valid_name(name) || preferred_name() != "") return;
+        try
+        {
+            DirUtils.create_with_parents(get_user_dir(), 0700);
+            FileUtils.set_contents(get_user_dir() + "local-player.txt", sanitize_name(name));
+        }
+        catch (FileError e) { warning("Could not save local player name: %s", e.message); }
+    }
+
     public const uint16 GAME_PORT     = 1337;
     public const uint16 LOBBY_PORT    = 1337;
     public const string LOBBY_ADDRESS = "riichi.fluffy.is";

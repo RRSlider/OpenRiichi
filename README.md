@@ -18,6 +18,8 @@ Add `--local-table` to open a local table directly. Set the environment variable
 
 The desktop edition groups the main choices in a vertical menu with English and Japanese labels. The player setup uses the forked Engine’s captioned text fields and revised selection controls. Local play, bots, multiplayer and replay support originate upstream.
 
+Single player remembers the last local name in `local-player.txt` in the OpenRiichi config folder. Online fields never use this file. A valid `OPENRIICHI_PLAYER` overrides it. Without either, local tables use **Player**. Press Ctrl+A to replace a name.
+
 To skip the menus on Linux, run `OPENRIICHI_PLAYER=Alex ./OpenRiichi --local-table`. On Windows, run `.\OpenRiichi.exe --local-table` in PowerShell from the game folder. Multiplayer requires a reachable host.
 
 For the intended serif typeface, place `NotoSerifCJK-Bold.ttc` in `Data/Fonts`. Font availability can change how labels appear.

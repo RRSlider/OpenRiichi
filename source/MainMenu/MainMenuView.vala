@@ -70,7 +70,7 @@ class MainMenuView : MenuSubView
 
     public void open_local_table()
     {
-        var table = new ServerMenuView.create_server(Environment.preferred_name(), false);
+        var table = new ServerMenuView.create_server(Environment.local_name(), false);
         table.start.connect((info, settings, connection, index) => { game_start(info, settings, connection, index); });
         load_sub_view(table);
     }
@@ -181,7 +181,7 @@ class MainMenuControlView : View2D
         main_view.resize_style = ResizeStyle.ABSOLUTE;
         main_view.inner_anchor = Vec2(0.5f, 0);
         main_view.outer_anchor = Vec2(0.5f, 0);
-        if (open_table_on_start && Environment.preferred_name() != "")
+        if (open_table_on_start)
         {
             open_table_on_start = false;
             main_view.open_local_table();

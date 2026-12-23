@@ -55,6 +55,7 @@ class SingleplayerMenuView : MenuSubView
     private void create_game(MenuSubView view)
     {
         CreateServerView v = (CreateServerView)view;
+        Environment.remember_local_name(v.player_name);
         ServerMenuView s = new ServerMenuView.create_server(v.player_name, false);
         s.start.connect(game_start);
         load_sub_view(s);
