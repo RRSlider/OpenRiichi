@@ -15,18 +15,22 @@ curl --retry 3 -fsSL "$font/LICENSE" -o "$out/Data/Fonts/OFL.txt"
 test "$(wc -c < "$out/Data/Fonts/NotoSerifCJK-Bold.ttc")" -gt 1000000
 cp Engine/LICENSE "$out/Engine-LICENSE"
 if [[ -n "$ext" ]]; then
-  ldd "$out/"*.exe > deps.txt
+  # SDL2-compat loads SDL3 at runtime, outside the static import table.
+  cp "$MINGW_PREFIX/bin/SDL3.dll" "$out/"
+  ldd "$out/"*.exe "$out/SDL3.dll" > deps.txt
   cat deps.txt
   if grep -q 'not found' deps.txt; then exit 1; fi
-  mkdir "$out/licenses"
+  cp -r "$MINGW_PREFIX/share/licenses" "$out/licenses"
   while read -r lib; do
     cp -L "$lib" "$out/"
-    pkg=$(pacman -Qqo "$lib" || true)
-    if [[ -n "$pkg" && -d "$MINGW_PREFIX/share/licenses/$pkg" ]]; then
-      cp -r "$MINGW_PREFIX/share/licenses/$pkg" "$out/licenses/"
-    fi
   done < <(awk '/=> \/ucrt64\//{print $3}' deps.txt | sort -u)
   test -f "$out/SDL2.dll"
+  mkdir -p "$out/share/glib-2.0"
+  cp -r "$MINGW_PREFIX/share/glib-2.0/schemas" "$out/share/glib-2.0/"
+  if [[ -d "$MINGW_PREFIX/etc/fonts" ]]; then
+    mkdir -p "$out/etc"
+    cp -r "$MINGW_PREFIX/etc/fonts" "$out/etc/"
+  fi
   pacman -Q > "$out/packages.txt"
 else
   ldd "$out/OpenRiichi" > deps.txt
